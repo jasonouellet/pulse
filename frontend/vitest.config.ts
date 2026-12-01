@@ -12,6 +12,7 @@ export default defineConfig({
       "default",
       new SonarReporter({
         outputFile: "test-report-frontend.xml",
+        onWritePath: (path) => `frontend/${path}`,
       }),
     ],
     coverage: {

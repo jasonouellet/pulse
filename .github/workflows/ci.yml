@@ -200,16 +200,16 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: frontend-test-artifacts
-          path: .
+          path: frontend/
 
       - name: Verify downloaded artifacts
         run: |
-          echo "=== Go artifacts ==="
-          ls -la coverage-go.out report-go.xml 2>/dev/null || echo "Go artifacts not found"
-          echo "=== Frontend artifacts ==="
-          find frontend -name "lcov.info" -o -name "test-report-frontend.xml" 2>/dev/null || echo "Frontend artifacts not found"
-          echo "=== Full directory structure ==="
-          find . -type f \( -name "*.out" -o -name "*.xml" -o -name "lcov.info" \) 2>/dev/null
+          for file in coverage-go.out report-go.xml frontend/coverage/lcov.info frontend/test-report-frontend.xml; do
+            if [ ! -s "$file" ]; then
+              echo "::error::Missing or empty test artifact: $file"
+              exit 1
+            fi
+          done
 
       - name: SonarQube Cloud Scan
         uses: SonarSource/sonarqube-scan-action@v8
