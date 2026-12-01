@@ -194,12 +194,13 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: go-test-artifacts
+          path: .
 
       - name: Download Frontend Test Artifacts
         uses: actions/download-artifact@v8
         with:
           name: frontend-test-artifacts
-          path: frontend/
+          path: .
 
       - name: SonarQube Cloud Scan
         uses: SonarSource/sonarqube-scan-action@v8
