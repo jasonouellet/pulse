@@ -194,12 +194,22 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: go-test-artifacts
+          path: .
 
       - name: Download Frontend Test Artifacts
         uses: actions/download-artifact@v8
         with:
           name: frontend-test-artifacts
           path: frontend/
+
+      - name: Verify downloaded artifacts
+        run: |
+          for file in coverage-go.out report-go.xml frontend/coverage/lcov.info frontend/test-report-frontend.xml; do
+            if [ ! -s "$file" ]; then
+              echo "::error::Missing or empty test artifact: $file"
+              exit 1
+            fi
+          done
 
       - name: SonarQube Cloud Scan
         uses: SonarSource/sonarqube-scan-action@v8
